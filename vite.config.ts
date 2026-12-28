@@ -6,4 +6,12 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   base: "/portfolio/",
+  build: {
+    rollupOptions: {
+      input: {
+        main: "index.html",
+        v2: "v2/index.html",
+      },
+    },
+  },
 });

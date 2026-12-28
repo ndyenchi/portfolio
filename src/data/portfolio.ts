@@ -75,7 +75,7 @@ export const experiences: Experience[] = [
     position: "Frontend Developer",
     location: "Ho Chi Minh city",
     startDate: "2026-1",
-    endDate: "Present",
+    endDate: "2027-1",
     description: [
       "Developed and maintained Tendoo, a Retail & Business Management Platform (onsite at Viettel) using React and TypeScript",
       "Implemented features for kitchen display systems (KDS), and pharmacy operations",
@@ -223,7 +223,7 @@ export const contactInfo: ContactInfo = {
 export const personalInfo = {
   name: "Nguyen Do Yen Chi",
   title: "Frontend Developer",
-  bio: "Frontend Developer with 3 years of experience in developing web applications. Strong in TypeScript and modern UI frameworks (Tailwind, MUI, Mantine). Fullstack background with experience in Java Spring Boot, Node.js, and databases (PostgreSQL, MySQL, MongoDB).",
+  bio: "Frontend Developer with 4 years of experience in developing web applications. Strong in TypeScript and modern UI frameworks (Tailwind, MUI, Mantine). Fullstack background with experience in Java Spring Boot, Node.js, and databases (PostgreSQL, MySQL, MongoDB).",
   resumeUrl: "./NguyenDoYenChi.pdf",
   avatar: "./avatar.jpeg",
 };
