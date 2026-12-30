@@ -195,13 +195,14 @@ a {
 .stripes {
   position: absolute;
   top: 0;
+  bottom: 0;
   width: 19%;
-  height: 485px;
   background: repeating-linear-gradient(
     90deg,
     rgb(255 255 255 / 0.55) 0 1px,
     transparent 1px 17px
   );
+  mask-image: linear-gradient(#000 25%, transparent 65%);
 }
 
 .stripes-left {
@@ -212,26 +213,26 @@ a {
   right: 10%;
 }
 
-.hero-top {
+.hero-inner {
   position: relative;
-  z-index: 1;
   display: grid;
-  place-items: center;
-  height: 485px;
+  grid-template-columns: 6fr 5fr;
+  gap: 64px;
+  align-items: center;
+  max-width: 1040px;
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 100px 24px 72px;
 }
 
-.orb {
-  position: absolute;
-  top: 157px;
-  left: calc(50% - 204px);
-  width: 408px;
-  height: 408px;
+.hero-intro {
+  position: relative;
+  z-index: 1;
 }
 
 .hero-name {
-  position: absolute;
-  top: 170px;
-  font-size: clamp(56px, 12vw, 132px);
+  margin-bottom: 40px;
+  font-size: clamp(56px, 9vw, 112px);
   line-height: 0.86;
   white-space: nowrap;
 }
@@ -241,34 +242,32 @@ a {
 }
 
 .hero-name span + span {
-  padding-left: 1.6em;
+  padding-left: 1.2em;
 }
 
-.hero-dome {
-  width: min(880px, 92%);
-  margin: 0 auto;
-  padding: 110px 24px 130px;
-  background: var(--cream);
-  border-radius: 0 0 50% 50% / 0 0 85% 85%;
-  text-align: center;
+.hero-visual {
+  position: relative;
 }
 
-.hero-tagline {
-  max-width: 540px;
-  margin: 0 auto;
-  font: 400 clamp(32px, 5vw, 54px) / 1.08 var(--serif);
+.orb {
+  position: absolute;
+  top: -48px;
+  left: -34%;
+  width: 82%;
 }
 
-.wavy {
-  text-decoration: underline wavy var(--leaf);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 8px;
-  text-decoration-skip-ink: none;
+.hero-photo {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 999px 999px 24px 24px;
 }
 
-.underlined {
-  white-space: nowrap;
-  border-bottom: 3px solid var(--leaf);
+.hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 60%;
 }
 
 /* Sections */
@@ -286,26 +285,6 @@ a {
 .title {
   margin-bottom: 48px;
   font-size: clamp(42px, 6vw, 68px);
-}
-
-.about {
-  display: grid;
-  grid-template-columns: 5fr 6fr;
-  gap: 64px;
-  align-items: center;
-}
-
-.about-photo {
-  aspect-ratio: 3 / 4;
-  overflow: hidden;
-  border-radius: 999px 999px 0 0;
-}
-
-.about-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 60%;
 }
 
 .lead {
@@ -571,35 +550,24 @@ li::marker {
     display: none;
   }
 
-  .stripes {
-    height: 420px;
+  .hero-inner {
+    min-height: 0;
+    padding-top: 96px;
   }
 
-  .hero-top {
-    height: 420px;
+  .hero-visual {
+    order: -1;
+    width: min(250px, 70%);
+    margin: 0 auto;
   }
 
   .orb {
-    top: 130px;
-    left: calc(50% - 150px);
-    width: 300px;
-    height: 300px;
+    top: -28px;
+    left: -12%;
+    width: 60%;
   }
 
-  .hero-name {
-    top: 180px;
-  }
-
-  .hero-name span + span {
-    padding-left: 1em;
-  }
-
-  .hero-dome {
-    padding: 80px 24px 90px;
-    border-radius: 0 0 50% 50% / 0 0 30% 30%;
-  }
-
-  .about,
+  .hero-inner,
   .project,
   .job,
   .skill-grid {

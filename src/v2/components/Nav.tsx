@@ -1,7 +1,7 @@
 import { useLanguage } from "../../i18n/context";
 import { useState } from "react";
 
-const links = ["about", "work", "experience", "skills"] as const;
+const links = ["work", "experience", "skills"] as const;
 const languages = ["en", "vi"] as const;
 
 export function Nav() {

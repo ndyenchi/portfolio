@@ -10,15 +10,7 @@ const en = {
     close: "Close",
     language: "Language",
   },
-  hero: {
-    before: "I build ",
-    wavy: "interfaces",
-    middle: " that make complex work feel ",
-    underlined: "simple",
-  },
   about: {
-    title: "About",
-    accent: "me",
     education: "Education",
     resume: "Download résumé",
   },
@@ -116,15 +108,7 @@ const vi: typeof en = {
     close: "Đóng",
     language: "Ngôn ngữ",
   },
-  hero: {
-    before: "Tôi xây dựng những ",
-    wavy: "giao diện",
-    middle: " giúp công việc phức tạp trở nên ",
-    underlined: "đơn giản",
-  },
   about: {
-    title: "Về",
-    accent: "tôi",
     education: "Học vấn",
     resume: "Tải CV",
   },
