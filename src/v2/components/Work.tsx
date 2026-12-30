@@ -1,15 +1,17 @@
-import { projects } from "../../data/portfolio";
+import { useLanguage } from "../../i18n/context";
 import { asset } from "../utils";
 
 export function Work() {
+  const { t, data } = useLanguage();
+
   return (
     <section id="work" className="band">
       <div className="section">
         <h2 className="title">
-          Selected <em>work</em>
+          {t.work.title} <em>{t.work.accent}</em>
         </h2>
 
-        {projects.map((project) => {
+        {data.projects.map((project) => {
           const [first, ...rest] = project.highlights;
 
           return (
@@ -19,7 +21,7 @@ export function Work() {
                 href={asset(project.images[0])}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Open screenshot of ${project.title}`}
+                aria-label={`${t.work.screenshot} ${project.title}`}
               >
                 <img src={asset(project.images[0])} alt="" loading="lazy" />
               </a>
@@ -29,7 +31,7 @@ export function Work() {
                 <p>{project.description ?? first}</p>
 
                 <details>
-                  <summary>Details</summary>
+                  <summary>{t.work.details}</summary>
                   <ul>
                     {(project.description ? project.highlights : rest).map((item) => (
                       <li key={item}>{item}</li>
@@ -47,12 +49,12 @@ export function Work() {
                   <div className="links">
                     {project.liveUrl && (
                       <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                        Live demo ↗
+                        {t.work.live} ↗
                       </a>
                     )}
                     {project.githubUrl && (
                       <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
-                        Source code ↗
+                        {t.work.source} ↗
                       </a>
                     )}
                   </div>

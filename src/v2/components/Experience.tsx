@@ -1,14 +1,15 @@
-import { experiences } from "../../data/portfolio";
-import { formatDate } from "../utils";
+import { useLanguage } from "../../i18n/context";
 
 export function Experience() {
+  const { t, data, formatDate } = useLanguage();
+
   return (
     <section id="experience" className="section">
       <h2 className="title">
-        Work <em>experience</em>
+        {t.experience.title} <em>{t.experience.accent}</em>
       </h2>
 
-      {experiences.map((job) => (
+      {data.experiences.map((job) => (
         <article key={job.id} className="job">
           <div className="job-meta">
             <h3>{job.company}</h3>

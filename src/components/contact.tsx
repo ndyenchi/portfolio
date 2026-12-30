@@ -1,6 +1,9 @@
+import { useLanguage } from "../i18n/context";
 import { contactInfo } from "../data/portfolio";
 
 export function Contact() {
+  const { t, data } = useLanguage();
+
   return (
     <section id="contact" className="section py-24">
       <div className="container-custom">
@@ -8,15 +11,14 @@ export function Contact() {
           {/* Heading */}
           <div className="mb-6">
             <h2 className="text-5xl md:text-6xl font-bold mb-4 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
-              Let's Connect
+              {t.v1.contact.title}
             </h2>
             <div className="w-32 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto rounded-full"></div>
           </div>
 
           {/* Subtitle */}
           <p className="text-lg md:text-xl text-text-secondary mb-16">
-            Ready to bring your next project to life? Let's discuss how we can
-            work together.
+            {t.v1.contact.subtitle}
           </p>
 
           {/* Contact Grid */}
@@ -42,7 +44,7 @@ export function Contact() {
                 </svg>
               </div>
               <div className="text-center px-2">
-                <p className="text-lg font-semibold mb-1">Email</p>
+                <p className="text-lg font-semibold mb-1">{t.v1.contact.email}</p>
                 <p className="text-sm text-text-tertiary break-words">
                   {contactInfo.email}
                 </p>
@@ -97,7 +99,7 @@ export function Contact() {
                   </svg>
                 </div>
                 <div className="text-center">
-                  <p className="text-lg font-semibold mb-1">Phone</p>
+                  <p className="text-lg font-semibold mb-1">{t.v1.contact.phone}</p>
                   <p className="text-sm text-text-tertiary">
                     {contactInfo.phone}
                   </p>
@@ -129,9 +131,9 @@ export function Contact() {
                 </svg>
               </div>
               <div className="text-center">
-                <p className="text-lg font-semibold mb-1">Location</p>
+                <p className="text-lg font-semibold mb-1">{t.v1.contact.location}</p>
                 <p className="text-sm text-text-tertiary">
-                  {contactInfo.location}
+                  {data.location}
                 </p>
               </div>
             </div>
@@ -141,7 +143,7 @@ export function Contact() {
           <div className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-green-500/10 border border-green-500/20">
             <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
             <span className="text-sm font-medium text-green-400">
-              Available for new opportunities
+              {t.v1.contact.available}
             </span>
           </div>
         </div>

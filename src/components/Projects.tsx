@@ -1,7 +1,9 @@
+import { useLanguage } from "../i18n/context";
 import { useState } from "react";
-import { projects, type Project } from "../data/portfolio";
+import { type Project } from "../data/portfolio";
 
 export function Projects() {
+  const { t, data } = useLanguage();
   const [galleryProject, setGalleryProject] = useState<Project | null>(null);
 
   return (
@@ -11,17 +13,17 @@ export function Projects() {
         <div className="text-center mb-16">
           <div className="inline-block mb-4">
             <span className="text-sm font-semibold text-blue-500 uppercase tracking-wider">
-              Portfolio
+              {t.v1.projects.eyebrow}
             </span>
           </div>
-          <h2 className="heading-2 mb-6">Featured Projects</h2>
+          <h2 className="heading-2 mb-6">{t.v1.projects.title}</h2>
           <p className="body-large max-w-2xl mx-auto">
-            Some of my recent work and side projects that showcase my skills
+            {t.v1.projects.subtitle}
           </p>
         </div>
 
         <div className="grid md:grid-cols-3 lg:grid-cols-3 gap-8 grid-auto-rows-1fr">
-          {projects.map((project, index) => (
+          {data.projects.map((project, index) => (
             <div
               key={project.id}
               className="group relative animate-fade-in h-full"
@@ -56,7 +58,7 @@ export function Projects() {
                           onClick={(e) => e.stopPropagation()}
                           className="px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition"
                         >
-                          Live Demo
+                          {t.v1.projects.live}
                         </a>
                       )}
                       {project.githubUrl && (
@@ -67,7 +69,7 @@ export function Projects() {
                           onClick={(e) => e.stopPropagation()}
                           className="px-4 py-2 bg-gray-800 text-white text-sm font-medium rounded-lg hover:bg-gray-900 transition"
                         >
-                          Code
+                          {t.v1.projects.code}
                         </a>
                       )}
                     </div>
@@ -161,7 +163,7 @@ export function Projects() {
             <button
               type="button"
               onClick={() => setGalleryProject(null)}
-              aria-label="Close gallery"
+              aria-label={t.v1.projects.close}
               className="text-text-secondary hover:text-text-primary transition text-2xl leading-none cursor-pointer"
             >
               &times;
@@ -173,7 +175,7 @@ export function Projects() {
               <img
                 key={src}
                 src={src}
-                alt={`${galleryProject.title} screenshot ${i + 1}`}
+                alt={`${galleryProject.title} ${t.v1.projects.screenshot} ${i + 1}`}
                 className="w-full h-auto rounded-lg border border-border object-cover"
               />
             ))}

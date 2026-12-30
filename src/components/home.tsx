@@ -1,6 +1,8 @@
+import { useLanguage } from "../i18n/context";
 import { personalInfo } from "../data/portfolio";
 
 export function Home() {
+  const { t, data } = useLanguage();
   return (
     <section id="home" className="section min-h-screen flex items-center">
       <div className="container-custom">
@@ -13,7 +15,7 @@ export function Home() {
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
                 </span>
-                Welcome to my portfolio
+                {t.v1.home.badge}
               </span>
             </div>
 
@@ -24,7 +26,7 @@ export function Home() {
             >
               <h1 className="heading-1 mb-4">
                 <span className="block text-text-secondary text-2xl md:text-3xl font-normal mb-2">
-                  Hi, I'm
+                  {t.v1.home.greeting}
                 </span>
                 <span className="relative inline-block">
                   <span className="absolute -inset-1 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 opacity-20 blur-lg"></span>
@@ -41,7 +43,7 @@ export function Home() {
               style={{ animationDelay: "200ms" }}
             >
               <p className="heading-3 text-text-primary font-semibold">
-                {personalInfo.title}
+                {data.role}
               </p>
             </div>
 
@@ -51,7 +53,7 @@ export function Home() {
               style={{ animationDelay: "300ms" }}
             >
               <p className="text-lg md:text-xl text-text-secondary leading-relaxed max-w-2xl">
-                {personalInfo.bio}
+                {data.bio}
               </p>
             </div>
 
@@ -79,7 +81,7 @@ export function Home() {
                     d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
                   />
                 </svg>
-                <span className="relative z-10">Get in touch</span>
+                <span className="relative z-10">{t.v1.home.getInTouch}</span>
               </a>
 
               <a
@@ -100,7 +102,7 @@ export function Home() {
                     d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
                   />
                 </svg>
-                <span>Download Resume</span>
+                <span>{t.v1.home.resume}</span>
               </a>
             </div>
           </div>
@@ -141,7 +143,7 @@ export function Home() {
             href="#about"
             className="inline-flex flex-col items-center gap-2 text-text-tertiary hover:text-blue-500 transition-colors group"
           >
-            <span className="text-sm font-medium">Scroll to explore</span>
+            <span className="text-sm font-medium">{t.v1.home.scroll}</span>
             <div className="relative">
               <svg
                 className="w-6 h-6 animate-bounce"

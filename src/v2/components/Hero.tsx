@@ -1,4 +1,7 @@
+import { useLanguage } from "../../i18n/context";
 export function Hero() {
+  const { t } = useLanguage();
+
   return (
     <section id="top" className="hero">
       <div className="stripes stripes-left" aria-hidden="true" />
@@ -34,8 +37,10 @@ export function Hero() {
 
       <div className="hero-dome">
         <p className="hero-tagline">
-          I build <em className="wavy">interfaces</em> that make complex work feel{" "}
-          <em className="underlined">simple</em>.
+          {t.hero.before}
+          <em className="wavy">{t.hero.wavy}</em>
+          {t.hero.middle}
+          <em className="underlined">{t.hero.underlined}</em>.
         </p>
       </div>
     </section>

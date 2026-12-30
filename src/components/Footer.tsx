@@ -1,6 +1,8 @@
+import { useLanguage } from "../i18n/context";
 import { personalInfo } from "../data/portfolio";
 
 export function Footer() {
+  const { t } = useLanguage();
   const currentYear = new Date().getFullYear();
 
   return (
@@ -10,10 +12,10 @@ export function Footer() {
           {/* Copyright */}
           <div className="text-center">
             <p className="text-sm text-text-secondary">
-              © {currentYear} {personalInfo.name}. All rights reserved.
+              © {currentYear} {personalInfo.name}. {t.v1.footer.rights}
             </p>
             <p className="text-xs text-text-tertiary mt-1">
-              Built with React, TypeScript & Tailwind CSS
+              {t.v1.footer.builtWith}
             </p>
           </div>
         </div>

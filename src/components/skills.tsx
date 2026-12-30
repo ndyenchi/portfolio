@@ -1,3 +1,4 @@
+import { useLanguage } from "../i18n/context";
 import { skills } from "../data/portfolio";
 
 const categoryColors = {
@@ -28,6 +29,7 @@ const categoryColors = {
 };
 
 export function Skills() {
+  const { t } = useLanguage();
   const groupedSkills = skills.reduce((acc, skill) => {
     if (!acc[skill.category]) {
       acc[skill.category] = [];
@@ -35,13 +37,6 @@ export function Skills() {
     acc[skill.category].push(skill);
     return acc;
   }, {} as Record<string, typeof skills>);
-
-  const categoryLabels = {
-    frontend: "Frontend",
-    backend: "Backend",
-    tools: "Tools",
-    other: "Mobile",
-  };
 
   return (
     <section id="skills" className="section relative overflow-hidden">
@@ -55,14 +50,14 @@ export function Skills() {
         <div className="text-center mb-16">
           <div className="inline-block mb-4">
             <span className="text-sm font-semibold text-blue-500 uppercase tracking-wider">
-              Expertise
+              {t.v1.skills.eyebrow}
             </span>
           </div>
           <h2 className="heading-2 mb-6 bg-linear-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent">
-            Skills & Expertise
+            {t.v1.skills.title}
           </h2>
           <p className="body-large max-w-2xl mx-auto text-text-secondary">
-            Technologies and tools I work with to build modern applications
+            {t.v1.skills.subtitle}
           </p>
         </div>
 
@@ -73,7 +68,7 @@ export function Skills() {
               const colors =
                 categoryColors[category as keyof typeof categoryColors];
               const label =
-                categoryLabels[category as keyof typeof categoryLabels];
+                t.v1.skills[category as keyof typeof categoryColors];
 
               return (
                 <div

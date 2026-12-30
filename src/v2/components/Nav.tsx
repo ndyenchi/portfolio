@@ -1,41 +1,51 @@
+import { useLanguage } from "../../i18n/context";
 import { useState } from "react";
-import { personalInfo } from "../../data/portfolio";
 
-const links = [
-  { label: "About", href: "#about" },
-  { label: "Portfolio", href: "#work" },
-  { label: "Experience", href: "#experience" },
-  { label: "Skills", href: "#skills" },
-];
+const links = ["about", "work", "experience", "skills"] as const;
+const languages = ["en", "vi"] as const;
 
 export function Nav() {
   const [open, setOpen] = useState(false);
+  const { t, data, language, setLanguage } = useLanguage();
 
   return (
     <header className="nav">
       <a href="#top" className="pill brand">
         <span className="brand-mark">yc</span>
-        {personalInfo.title}
+        <span className="brand-role">{data.role}</span>
       </a>
 
       <div className="nav-right">
+        <div className="pill language" role="group" aria-label={t.nav.language}>
+          {languages.map((code) => (
+            <button
+              key={code}
+              type="button"
+              lang={code}
+              aria-pressed={language === code}
+              onClick={() => setLanguage(code)}
+            >
+              {code.toUpperCase()}
+            </button>
+          ))}
+        </div>
         <button
           type="button"
           className="pill menu-button"
           aria-expanded={open}
           onClick={() => setOpen(!open)}
         >
-          {open ? "Close" : "Menu"}
+          {open ? t.nav.close : t.nav.menu}
         </button>
         <nav className={`pill nav-links ${open ? "is-open" : ""}`}>
           {links.map((link) => (
-            <a key={link.href} href={link.href} onClick={() => setOpen(false)}>
-              {link.label}
+            <a key={link} href={`#${link}`} onClick={() => setOpen(false)}>
+              {t.nav[link]}
             </a>
           ))}
         </nav>
         <a href="#contact" className="button">
-          Contact
+          {t.nav.contact}
         </a>
       </div>
     </header>

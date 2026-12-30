@@ -1,13 +1,15 @@
+import { useLanguage } from "../i18n/context";
 import { useTheme } from "../contexts/ThemeContext";
 
 export function ThemeToggle() {
+  const { t } = useLanguage();
   const { theme, toggleTheme } = useTheme();
 
   return (
     <button
       onClick={toggleTheme}
       className="btn-ghost rounded-full p-2"
-      aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+      aria-label={theme === "light" ? t.v1.nav.toDark : t.v1.nav.toLight}
     >
       {theme === "light" ? (
         <svg

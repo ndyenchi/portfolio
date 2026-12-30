@@ -1,10 +1,13 @@
+import { useLanguage } from "../../i18n/context";
 import { contactInfo, personalInfo } from "../../data/portfolio";
 
 export function Contact() {
+  const { t, data } = useLanguage();
+
   return (
     <footer id="contact" className="contact">
       <h2 className="title">
-        Let's work <em>together</em>.
+        {t.contact.title} <em>{t.contact.accent}</em>.
       </h2>
 
       <a className="contact-email" href={`mailto:${contactInfo.email}`}>
@@ -28,7 +31,7 @@ export function Contact() {
       </div>
 
       <p className="copyright">
-        © {new Date().getFullYear()} {personalInfo.name} · {contactInfo.location}
+        © {new Date().getFullYear()} {personalInfo.name} · {data.location}
       </p>
     </footer>
   );

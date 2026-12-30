@@ -1,16 +1,22 @@
+import { useLanguage } from "../i18n/context";
 import { useState, useEffect } from "react";
 import { ThemeToggle } from "./ThemeToggle";
+import { LanguageToggle } from "./LanguageToggle";
 
 const navigation = [
-  { name: "Home", href: "#home" },
-  { name: "About", href: "#about" },
-  { name: "Experience", href: "#experience" },
-  { name: "Projects", href: "#projects" },
-  { name: "Skills", href: "#skills" },
-  { name: "Contact", href: "#contact" },
-];
+  "home",
+  "about",
+  "experience",
+  "projects",
+  "skills",
+  "contact",
+].map((id) => ({ id, href: `#${id}` })) as {
+  id: "home" | "about" | "experience" | "projects" | "skills" | "contact";
+  href: string;
+}[];
 
 export function Navbar() {
+  const { t } = useLanguage();
   const [activeSection, setActiveSection] = useState("home");
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -68,14 +74,14 @@ export function Navbar() {
             }}
             className="text-xl font-bold gradient-primary bg-clip-text text-transparent"
           >
-            Portfolio
+            {t.v1.nav.brand}
           </a>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-1">
+          <div className="hidden lg:flex items-center space-x-1">
             {navigation.map((item) => (
               <a
-                key={item.name}
+                key={item.id}
                 href={item.href}
                 onClick={(e) => {
                   e.preventDefault();
@@ -87,19 +93,21 @@ export function Navbar() {
                     : "text-text-secondary hover:text-text-primary"
                 }`}
               >
-                {item.name}
+                {t.v1.nav[item.id]}
               </a>
             ))}
+            <LanguageToggle />
             <ThemeToggle />
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="md:hidden flex items-center gap-2">
+          <div className="lg:hidden flex items-center gap-2">
+            <LanguageToggle />
             <ThemeToggle />
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className="btn-ghost p-2"
-              aria-label="Toggle menu"
+              aria-label={t.v1.nav.toggleMenu}
             >
               {isMobileMenuOpen ? (
                 <svg
@@ -137,11 +145,11 @@ export function Navbar() {
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div className="md:hidden border-t border-border">
+        <div className="lg:hidden border-t border-border">
           <div className="container-custom py-4 space-y-2">
             {navigation.map((item) => (
               <a
-                key={item.name}
+                key={item.id}
                 href={item.href}
                 onClick={(e) => {
                   e.preventDefault();
@@ -153,7 +161,7 @@ export function Navbar() {
                     : "text-text-secondary hover:text-text-primary"
                 }`}
               >
-                {item.name}
+                {t.v1.nav[item.id]}
               </a>
             ))}
           </div>

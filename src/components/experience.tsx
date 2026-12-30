@@ -1,32 +1,26 @@
-import { experiences } from "../data/portfolio";
-
-function formatDate(dateString: string): string {
-  if (dateString.toLowerCase() === "present") return "Present";
-
-  const [year, month] = dateString.split("-");
-  const date = new Date(parseInt(year), parseInt(month) - 1);
-  return date.toLocaleDateString("en-US", { year: "numeric", month: "short" });
-}
+import { useLanguage } from "../i18n/context";
 
 export function Experience() {
+  const { t, data, formatDate } = useLanguage();
+
   return (
     <section id="experience" className="section">
       <div className="container-custom">
         <div className="text-center mb-16">
           <div className="inline-block mb-4">
             <span className="text-sm font-semibold text-blue-500 uppercase tracking-wider">
-              Journey
+              {t.v1.experience.eyebrow}
             </span>
           </div>
-          <h2 className="heading-2 mb-6">Work Experience</h2>
+          <h2 className="heading-2 mb-6">{t.v1.experience.title}</h2>
           <p className="body-large max-w-2xl mx-auto">
-            My professional journey and key accomplishments
+            {t.v1.experience.subtitle}
           </p>
         </div>
 
         <div className="max-w-4xl mx-auto">
           <div className="space-y-8">
-            {experiences.map((exp, index) => (
+            {data.experiences.map((exp, index) => (
               <div
                 key={exp.id}
                 className="relative pl-8 md:pl-12 animate-fade-in group"
@@ -119,7 +113,7 @@ export function Experience() {
                   </ul>
 
                   <div className="flex flex-wrap gap-2 pt-4 border-t border-border">
-                    {exp.technologies.map((tech) => (
+                    {exp.technologies.filter(Boolean).map((tech) => (
                       <span
                         key={tech}
                         className="px-3 py-1.5 text-xs font-medium rounded-lg bg-blue-500/10 text-blue-500 border border-blue-500/20 hover:bg-blue-500 hover:text-white transition-colors"

@@ -1,26 +1,21 @@
-import { education } from "../data/portfolio";
-
-function formatDate(dateString: string): string {
-  if (dateString.toLowerCase() === "present") return "Present";
-
-  const [year, month] = dateString.split("-");
-  const date = new Date(parseInt(year), parseInt(month) - 1);
-  return date.toLocaleDateString("en-US", { year: "numeric", month: "short" });
-}
+import { useLanguage } from "../i18n/context";
 
 export function Education() {
+  const { t, data, formatDate } = useLanguage();
+  const { education } = data;
+
   return (
     <section id="about" className="section">
       <div className="container-custom">
         <div className="text-center mb-16">
           <div className="inline-block mb-4">
             <span className="text-sm font-semibold text-blue-500 uppercase tracking-wider">
-              Background
+              {t.v1.education.eyebrow}
             </span>
           </div>
-          <h2 className="heading-2 mb-6">Education</h2>
+          <h2 className="heading-2 mb-6">{t.v1.education.title}</h2>
           <p className="body-large max-w-2xl mx-auto">
-            My academic background and achievements
+            {t.v1.education.subtitle}
           </p>
         </div>
 

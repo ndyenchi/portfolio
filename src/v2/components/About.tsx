@@ -1,7 +1,11 @@
-import { education, personalInfo } from "../../data/portfolio";
-import { asset, formatDate } from "../utils";
+import { useLanguage } from "../../i18n/context";
+import { personalInfo } from "../../data/portfolio";
+import { asset } from "../utils";
 
 export function About() {
+  const { t, data, formatDate } = useLanguage();
+  const { education } = data;
+
   return (
     <section id="about" className="section about">
       <div className="about-photo">
@@ -10,12 +14,12 @@ export function About() {
 
       <div>
         <h2 className="title">
-          About <em>me</em>
+          {t.about.title} <em>{t.about.accent}</em>
         </h2>
-        <p className="lead">{personalInfo.bio}</p>
+        <p className="lead">{data.bio}</p>
 
         <dl className="facts">
-          <dt>Education</dt>
+          <dt>{t.about.education}</dt>
           <dd>
             {education.school}
             <span>
@@ -26,7 +30,7 @@ export function About() {
         </dl>
 
         <a className="button" href={asset(personalInfo.resumeUrl)} download>
-          Download résumé
+          {t.about.resume}
         </a>
       </div>
     </section>
